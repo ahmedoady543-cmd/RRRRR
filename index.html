@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ريتاج • كل عام وانتي بخير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf3ec;--bg2:#f3dfdb;--card:rgba(255,255,255,.7);--ink:#3b2a36;--soft:#7a6471;--gold:#b98a4e;--rose:#d98ba0;--line:rgba(185,138,78,.35);--glow:rgba(217,139,160,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1522;--bg2:#2b1e30;--card:rgba(255,255,255,.07);--ink:#f6ebe3;--soft:#c3adb8;--gold:#e8c9a0;--rose:#eba7ba;--line:rgba(232,201,160,.3);--glow:rgba(235,167,186,.25);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1522;--bg2:#2b1e30;--card:rgba(255,255,255,.07);--ink:#f6ebe3;--soft:#c3adb8;--gold:#e8c9a0;--rose:#eba7ba;--line:rgba(232,201,160,.3);--glow:rgba(235,167,186,.25);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg));background-color:var(--bg);min-height:100vh;overflow-x:hidden;line-height:1.9}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#ov{position:fixed;inset:0;z-index:45;display:none;background:linear-gradient(135deg,var(--gold),var(--rose));pointer-events:none}
+.pg{display:none;min-height:100vh;max-width:640px;margin:0 auto;padding:70px 20px 100px;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;position:relative;z-index:2}
+.pg.on{display:flex}
+.pg.on>*{animation:in 1s cubic-bezier(.2,.7,.2,1) both}
+.pg.on>*:nth-child(2){animation-delay:.15s}.pg.on>*:nth-child(3){animation-delay:.3s}.pg.on>*:nth-child(4){animation-delay:.45s}.pg.on>*:nth-child(5){animation-delay:.6s}
+@keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.tag{color:var(--gold);letter-spacing:.12em}
+h1{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(3.8rem,19vw,7.5rem);line-height:1.3;background:linear-gradient(120deg,var(--gold),var(--rose),var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 9s ease-in-out infinite alternate!important}
+@keyframes sh{to{background-position:100% 0}}
+h2{font-family:'Aref Ruqaa',serif;font-size:2rem;color:var(--gold)}
+.sub{color:var(--soft);font-size:1.15rem;max-width:28ch}
+.btn{font:700 1rem 'Tajawal',sans-serif;padding:13px 30px;border-radius:40px;border:1px solid var(--line);background:linear-gradient(135deg,var(--gold),var(--rose));color:#fff;cursor:pointer;box-shadow:0 10px 30px var(--glow);transition:transform .5s,box-shadow .5s}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.96)}
+.btn.g{background:var(--card);color:var(--ink);box-shadow:none}
+.from{padding:8px 22px;border:1px dashed var(--line);border-radius:30px;color:var(--soft);font-size:.95rem}
+.from b{color:var(--gold);font-family:'Aref Ruqaa',serif;font-size:1.3rem}
+.fl{font-size:2.6rem;animation:fl 6s ease-in-out infinite!important}
+@keyframes fl{50%{transform:translateY(-10px) rotate(4deg)}}
+/* envelope */
+.env{position:relative;width:230px;height:150px;background:linear-gradient(160deg,var(--rose),var(--gold));border-radius:14px;border:0;cursor:pointer;box-shadow:0 18px 40px var(--glow);transition:opacity .8s,transform .8s}
+.env::before{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(135deg,transparent 49%,rgba(255,255,255,.25) 50%) , linear-gradient(225deg,transparent 49%,rgba(255,255,255,.25) 50%)}
+.env i{position:absolute;top:0;left:0;right:0;height:80px;background:var(--gold);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;filter:brightness(1.08)}
+.env span{position:absolute;inset:auto 0 12px;color:#fff;font-size:.95rem}
+.env.open i{transform:rotateX(180deg)}.env.open{opacity:0;transform:translateY(30px) scale(.9)}
+.hint{color:var(--soft);font-size:.95rem}
+.letter{display:none;width:100%}
+.letter.show{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin-bottom:14px;font-size:1.1rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0}
+.letter.show .card{animation:in 1s ease forwards}
+.card.big{font-family:'Aref Ruqaa',serif;font-size:1.6rem;color:var(--gold)}
+.letter .card:nth-child(2){animation-delay:.5s!important}.letter .card:nth-child(3){animation-delay:1.1s!important}.letter .card:nth-child(4){animation-delay:1.7s!important}.letter .card:nth-child(5){animation-delay:2.3s!important}.letter .card:nth-child(6){animation-delay:2.9s!important}
+.letter .love,.letter .btn{opacity:0}.letter.show .love{animation:in 1s 3.4s ease forwards}.letter.show .btn{animation:in 1s 3.9s ease forwards}
+.love{font-size:1.5rem;margin:12px 0}
+/* surprises */
+.tile{width:100%;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tile h3{font-family:'Aref Ruqaa',serif;font-size:1.4rem;color:var(--gold)}
+.out{min-height:2.2em;margin-top:6px;transition:opacity .4s}
+.sky{display:flex;justify-content:space-around;align-items:flex-end;height:120px;padding-top:8px}
+.bl{position:relative;width:46px;height:56px;border:0;border-radius:50% 50% 46% 46%/55% 55% 45% 45%;cursor:pointer;animation:bob 4s ease-in-out infinite;box-shadow:inset -6px -8px 12px rgba(0,0,0,.12),inset 5px 5px 10px rgba(255,255,255,.4)}
+.bl::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:26px;background:var(--line)}
+.bl:nth-child(1){background:#eba7ba}.bl:nth-child(2){background:#e8c9a0;animation-delay:-1s}.bl:nth-child(3){background:#c9a7d9;animation-delay:-2s}.bl:nth-child(4){background:#f0b8a0;animation-delay:-3s}.bl:nth-child(5){background:#9ccfc0;animation-delay:-1.5s}
+@keyframes bob{50%{transform:translateY(-14px) rotate(3deg)}}
+.bl.pop{animation:pp .35s forwards}.bl.back{animation:in .8s both,bob 4s ease-in-out .8s infinite}
+@keyframes pp{to{transform:scale(1.5);opacity:0;visibility:hidden}}
+.fcs{display:flex;gap:10px;margin-top:10px}
+.fc{flex:1;height:96px;perspective:600px;cursor:pointer;background:none;border:0;font:inherit;color:inherit}
+.fc div{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.fc.f div{transform:rotateY(180deg)}
+.fc b,.fc em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-style:normal;font-size:.9rem;line-height:1.5}
+.fc b{background:linear-gradient(135deg,var(--gold),var(--rose));color:#fff;font-size:1.6rem}
+.fc em{background:var(--card);border:1px solid var(--line);transform:rotateY(180deg)}
+.hw{width:130px;margin:6px auto 0;display:block;cursor:pointer}
+.hw.b{animation:bt .5s}
+@keyframes bt{40%{transform:scale(1.12)}}
+.hf{transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+/* gift */
+.gift{position:relative;width:150px;height:140px;border:0;background:none;cursor:pointer;margin:20px 0 10px}
+.gift .bd{position:absolute;bottom:0;left:10px;right:10px;height:90px;border-radius:8px;background:linear-gradient(160deg,var(--rose),#c06c86)}
+.gift .bd::after,.gift .ld::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:18px;margin-left:-9px;background:var(--gold)}
+.gift .ld{position:absolute;top:10px;left:0;right:0;height:46px;border-radius:8px;background:linear-gradient(160deg,#e79bb1,var(--rose));transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-origin:left bottom;z-index:2}
+.gift.open .ld{transform:translateY(-34px) rotate(-22deg)}
+.gift:not(.open){animation:fl 4s ease-in-out infinite}
+.rv{display:none;flex-direction:column;gap:6px;align-items:center}
+.rv.show{display:flex;animation:in 1.2s ease both}
+.rv big{font-family:'Aref Ruqaa',serif;font-size:2.2rem;color:var(--gold);line-height:1.5}
+/* nav */
+.dots{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:40;padding:8px 12px;border-radius:30px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.dots button{width:9px;height:9px;border-radius:9px;border:0;background:var(--line);cursor:pointer;transition:.5s;padding:0}
+.dots button.on{width:26px;background:linear-gradient(90deg,var(--gold),var(--rose))}
+#th{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;z-index:40;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold);cursor:pointer;font-size:1rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.letter .card,.letter .love,.letter .btn{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas><div id="ov"></div>
+<button id="th" aria-label="تبديل المظهر">◐</button>
+
+<!-- 1: الغلاف -->
+<section class="pg on">
+<div class="fl">🎂</div>
+<div class="tag">✦ كل عام وانتي بخير ✦</div>
+<h1>ريتاج</h1>
+<p class="sub">عقبال المية سنة يا رب، وكل سنة وانتي أحلى وأجمل</p>
+<button class="btn" data-go="1">ابدي الرحلة 🎁</button>
+<div class="from">هدية من <b>حسين</b> 🤍</div>
+</section>
+
+<!-- 2: الرسالة -->
+<section class="pg">
+<h2>رسالة إلج 💌</h2>
+<button class="env" id="env" aria-label="افتحي الظرف"><i></i><span>اضغطي حتى تفتحينه</span></button>
+<div class="letter" id="letter">
+<div class="card big">كل عام وانتي بألف خير وعقبال المية سنة يا رب</div>
+<div class="card">إن شاء الله تكون سنتج الجديدة مليانة فرح ونجاح وأيام حلوة وتحققين بيها كلشي تتمنيه وتبقين دوم بهالروح الحلوة والضحكة الحلوة</div>
+<div class="card">وأتمنى هالسنة تكون سنة تفوق ودرجات عالية وأشوفج من الأوائل إن شاء الله، فشدي حيلج بالدراسة وخلي التعب كله وراج لأن أريد أشوفج تحققين أحلامج وحدة وحدة</div>
+<div class="card">وبالمناسبة أتمنى تكبرين بالعمر بس مو بالعقل، خلي العفوية والضحك مثل ما هنة، لان إذا صرتي عاقلة راح أفقد جزء كبير من الضحكة بيومي 😄</div>
+<div class="card">كل عام وانتي بخير وإن شاء الله ما أشوف منج غير كلشي يفرح الگلب وتبقين سعيدة وموفقة بكل خطواتج وتكون هالسنة أحلى من كل السنوات اللي راحت</div>
+<p class="love">I love you sis ❣️</p>
+<button class="btn" data-go="2">اكو بعد ترة ✨</button>
+</div>
+</section>
+
+<!-- 3: مفاجآت -->
+<section class="pg">
+<h2>مفاجآت ريتاج ✨</h2>
+<div class="tile"><h3>فجّري البالونات 🎈</h3>
+<div class="sky"><button class="bl" aria-label="بالون"></button><button class="bl" aria-label="بالون"></button><button class="bl" aria-label="بالون"></button><button class="bl" aria-label="بالون"></button><button class="bl" aria-label="بالون"></button></div>
+<p class="out" id="bo">كل بالون مخبّي أمنية إلج</p></div>
+<div class="tile"><h3>اقلبي الكروت 🃏</h3>
+<div class="fcs"><button class="fc"><div><b>✦</b><em>ضحكتج تنوّر الدنيا 🌸</em></div></button><button class="fc"><div><b>✦</b><em>تفوقج قريب إن شاء الله 📚</em></div></button><button class="fc"><div><b>✦</b><em>انتي أحلى بنت خالة بالدنيا 💗</em></div></button></div></div>
+<div class="tile"><h3>املي القلب 💗</h3>
+<svg class="hw" id="hw" viewBox="0 0 100 90"><defs><clipPath id="hc"><path d="M50 85C10 55 0 30 15 15 28 3 45 10 50 22 55 10 72 3 85 15 100 30 90 55 50 85Z"/></clipPath></defs>
+<path d="M50 85C10 55 0 30 15 15 28 3 45 10 50 22 55 10 72 3 85 15 100 30 90 55 50 85Z" fill="none" stroke="var(--gold)" stroke-width="2"/>
+<rect class="hf" id="hf" width="100" height="90" fill="var(--rose)" clip-path="url(#hc)" style="transform:translateY(90px)"/></svg>
+<p class="out" id="ho">اضغطي على القلب حتى يمتلي</p></div>
+<button class="btn" data-go="3">الهدية الأخيرة 🎁</button>
+</section>
+
+<!-- 4: هدية حسين -->
+<section class="pg">
+<div class="tag">✦ آخر مفاجأة ✦</div>
+<button class="gift" id="gift" aria-label="افتحي الهدية"><span class="bd"></span><span class="ld"></span></button>
+<p class="hint" id="gh">اضغطي على الهدية</p>
+<div class="rv" id="rv"><big>كل عام وانتي بخير يا ريتاج 🎂</big><p class="sub">هالهدية الصغيرة من قلبي إلج</p><div class="from">هدية من <b>حسين</b> 🤍</div><p class="love">I love you sis ❣️</p><button class="btn g" data-go="0">نرجع من الأول ↺</button></div>
+</section>
+
+<div class="dots" id="dots"></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var pgs=$$('.pg'),cur=0,busy=false,ov=$('#ov'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var dots=$('#dots');pgs.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','صفحة '+(i+1));b.onclick=function(e){go(i,e)};dots.appendChild(b)});
+function mark(){[].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===cur)})}mark();
+function show(n){pgs[cur].classList.remove('on');cur=n;pgs[n].classList.add('on');window.scrollTo(0,0);mark()}
+function go(n,e){if(busy||n===cur)return;
+if(reduce){show(n);return}
+busy=true;var x=innerWidth/2,y=innerHeight/2;
+if(e&&e.clientX){x=e.clientX;y=e.clientY}else if(e&&e.target&&e.target.getBoundingClientRect){var r=e.target.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}
+ov.style.display='block';ov.style.opacity=1;
+var a=ov.animate([{clipPath:'circle(0px at '+x+'px '+y+'px)'},{clipPath:'circle(150vmax at '+x+'px '+y+'px)'}],{duration:750,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'});
+a.onfinish=function(){show(n);var b=ov.animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease',fill:'forwards'});b.onfinish=function(){ov.style.display='none';a.cancel();b.cancel();busy=false}}}
+$$('[data-go]').forEach(function(b){b.onclick=function(e){go(+b.dataset.go,e)}});
+$('#th').onclick=function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.setAttribute('data-theme',c==='dark'?'light':'dark')};
+
+/* particles */
+var cv=$('#c'),x=cv.getContext('2d'),W,H,P=[],cols=['#e8c9a0','#eba7ba','#f6d9c8','#d98ba0'];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<(reduce?0:30);i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.8,v:Math.random()*.25+.08,c:cols[i%4],a:Math.random()*.45+.15,amb:1});
+function burst(n,px,py){if(reduce)return;for(var i=0;i<n;i++)P.push({x:px==null?Math.random()*W:px,y:py==null?-10:py,vx:(Math.random()-.5)*(px==null?2:8),vy:px==null?Math.random()*2+1:-Math.random()*7-2,r:Math.random()*4+2.5,c:cols[i%4],t:0,rot:Math.random()*6,h:Math.random()<.4})}
+function at(el){var r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
+(function draw(){x.clearRect(0,0,W,H);
+for(var i=P.length-1;i>=0;i--){var p=P[i];
+if(p.amb){p.y-=p.v;p.x+=Math.sin((p.y+i)/60)*.2;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}x.globalAlpha=p.a;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill();continue}
+p.t++;p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.99;p.rot+=.08;x.globalAlpha=Math.max(0,1-p.t/150);x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.rot);
+if(p.h){x.font=p.r*4+'px serif';x.fillText('♥',0,0)}else x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();
+if(p.t>150||p.y>H+20)P.splice(i,1)}
+requestAnimationFrame(draw)})();
+
+/* envelope */
+$('#env').onclick=function(){var e=$('#env');e.classList.add('open');burst(24,at(e)[0],at(e)[1]);setTimeout(function(){e.style.display='none';$('#letter').classList.add('show');burst(40)},850)};
+
+/* balloons */
+var BW=['سنة كلها ضحكة وفرح 😄','تفوق ودرجات تفرّح الگلب 📚','أحلامج تتحقق وحدة وحدة 🌙','صحة وراحة بال 🤍','تبقين نفس الروح العفوية 🌸','نجاح بكل خطوة ✨','أيام أحلى من اللي راحت 🎀','عمر طويل وعقبال المية سنة 🎂'].sort(function(){return Math.random()-.5}),wi=0,pop=0,bls=$$('.bl');
+bls.forEach(function(b){b.onclick=function(){if(b.classList.contains('pop'))return;b.classList.add('pop');pop++;var p=at(b);burst(22,p[0],p[1]);var o=$('#bo');o.style.opacity=0;setTimeout(function(){o.textContent=BW[wi++%BW.length];o.style.opacity=1},200);
+if(pop===bls.length)setTimeout(function(){pop=0;bls.forEach(function(k){k.classList.remove('pop');k.classList.add('back')});$('#bo').textContent='جبنالج بالونات جديدة 🎈'},1800)}});
+
+/* flip cards */
+$$('.fc').forEach(function(c){c.onclick=function(){c.classList.toggle('f');if(c.classList.contains('f')){var p=at(c);burst(12,p[0],p[1])}}});
+
+/* heart */
+var pc=0,H1=$('#hw');
+H1.onclick=function(){if(pc>=100){pc=0}else pc+=10;$('#hf').style.transform='translateY('+(90-.9*pc)+'px)';H1.classList.remove('b');void H1.getBoundingClientRect();H1.classList.add('b');var p=at(H1);burst(8,p[0],p[1]);
+$('#ho').textContent=pc===0?'من الأول، اضغطي على القلب':pc>=100?'١٠٠٪ حب من حسين لريتاج 💗':'الحب وصل '+pc+'٪';if(pc>=100)burst(70)};
+
+/* gift */
+$('#gift').onclick=function(){var g=$('#gift');if(g.classList.contains('open'))return;g.classList.add('open');$('#gh').style.display='none';var p=at(g);burst(60,p[0],p[1]);setTimeout(function(){$('#rv').classList.add('show');burst(60)},700)};
+})();
+</script>
+</body>
+</html>
